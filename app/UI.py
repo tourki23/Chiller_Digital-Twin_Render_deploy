@@ -772,7 +772,7 @@ app.layout = dbc.Container([
 
                 # Ligne 2 : Nom + mail + LinkedIn
                 html.Div([
-                    html.Span("Prénom NOM", style={
+                    html.Span("Mahmoud TOURKI", style={
                         "color": TEXT_LIGHT,
                         "fontWeight": "600",
                         "fontSize": "14px",
@@ -780,8 +780,8 @@ app.layout = dbc.Container([
                     }),
                     html.A([
                         html.Img(src="/assets/gmail.png", style={"height": "16px", "marginRight": "6px"}),
-                        "prenom.nom@mail.com"
-                    ], href="mailto:prenom.nom@mail.com", title="M'envoyer un mail", style={
+                        "mahmoud.tourki24@gmail.com"
+                    ], href="mailto:mahmoud.tourki24@gmail.com", title="M'envoyer un mail", style={
                         "display": "flex",
                         "alignItems": "center",
                         "color": "#9aa0a6",
