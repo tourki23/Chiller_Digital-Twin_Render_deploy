@@ -515,6 +515,10 @@ def build_kpi(df_plot, is_opti_active):
     
     delta = total_opt_kwh - total_reel_kwh
     delta_text = f"{delta:.1f} kWh" if delta < 0 else f"+{delta:.1f} kWh"
+
+    # --- NOUVEAU : gain énergétique en % (positif = économie vs réel) ---
+    gain_pct = (-delta / total_reel_kwh * 100) if total_reel_kwh > 0 else 0.0
+    gain_color = couleur_opt if gain_pct >= 0 else "#e06c75"  # vert si économie, rouge sinon
     
     return html.Div([
         kpi_row_item(
@@ -548,9 +552,20 @@ def build_kpi(df_plot, is_opti_active):
                 couleur_opt,
                 f"Écart vs réel : {delta_text}"
             )
+        ], style={'display': 'block' if is_opti_active else 'none'}),
+
+        # --- NOUVEAU : carte GAIN ÉNERGÉTIQUE ---
+        html.Div([
+            kpi_row_item(
+                "GAIN ÉNERGÉTIQUE",
+                f"{gain_pct:.1f} %",
+                "",
+                gain_color,
+                gain_color,
+                "vs consommation réelle"
+            )
         ], style={'display': 'block' if is_opti_active else 'none'})
     ])
-
 # ===========================================================
 # FONCTION UTILITAIRE : CHARGEMENT D'IMAGES EN BASE64
 # ===========================================================
