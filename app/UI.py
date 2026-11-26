@@ -747,32 +747,71 @@ app.layout = dbc.Container([
             })
         ], width=9),
 
-        # --- BLOC DROIT (Développé par + Logo) ---
+    # --- BLOC DROIT (Développé par + Logo + Contact) ---
         dbc.Col([
             html.Div([
-                # Texte "Développé par"
-                html.Div("Développé par", style={
-                    "color": TEXT_LIGHT,
-                    "fontWeight": "700",
-                    "fontSize": "22px",
-                    "marginRight": "15px",
-                    "whiteSpace": "nowrap" # Empêche le texte de passer à la ligne
+
+                # Ligne 1 : "Développé par" + logo ATON
+                html.Div([
+                    html.Div("Développé par", style={
+                        "color": TEXT_LIGHT,
+                        "fontWeight": "700",
+                        "fontSize": "20px",
+                        "marginRight": "15px",
+                        "whiteSpace": "nowrap"
+                    }),
+                    html.Img(src="/assets/logo_ATON.png", style={
+                        "height": "55px",
+                        "objectFit": "contain"
+                    }),
+                ], style={
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "center"
                 }),
 
-                # Le Logo ATON
-                html.Img(src="/assets/logo_ATON.png", style={
-                    "height": "75px", # Grande taille ajustée
-                    "objectFit": "contain"
-                })
+                # Ligne 2 : Nom + mail + LinkedIn
+                html.Div([
+                    html.Span("Prénom NOM", style={
+                        "color": TEXT_LIGHT,
+                        "fontWeight": "600",
+                        "fontSize": "14px",
+                        "whiteSpace": "nowrap"
+                    }),
+                    html.A([
+                        html.Img(src="/assets/gmail.png", style={"height": "16px", "marginRight": "6px"}),
+                        "prenom.nom@mail.com"
+                    ], href="mailto:prenom.nom@mail.com", title="M'envoyer un mail", style={
+                        "display": "flex",
+                        "alignItems": "center",
+                        "color": "#9aa0a6",
+                        "fontSize": "13px",
+                        "textDecoration": "none",
+                        "whiteSpace": "nowrap"
+                    }),
+                    html.A(
+                        html.Img(src="/assets/linkedin.png", style={"height": "20px"}),
+                        href="https://www.linkedin.com/in/ton-profil/",
+                        target="_blank",
+                        title="Mon profil LinkedIn"
+                    ),
+                ], style={
+                    "display": "flex",
+                    "alignItems": "center",
+                    "justifyContent": "center",
+                    "gap": "12px",
+                    "marginTop": "8px"
+                }),
+
             ], style={
                 "height": "100%",
-                "padding": "20px 25px",
+                "padding": "16px 20px",
                 "backgroundColor": CARD_BG,
                 "border": f"1px solid {BORDER_SOFT}",
                 "borderRadius": "22px",
                 "boxShadow": "0 18px 45px rgba(0,0,0,0.25)",
                 "display": "flex",
-                "flexDirection": "row", # Alignement horizontal
+                "flexDirection": "column",   # 2 lignes empilées
                 "alignItems": "center",
                 "justifyContent": "center"
             })
